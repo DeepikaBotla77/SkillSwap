@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-50: #f5f3ff;
+  --color-brand-100: #ede9fe;
+  --color-brand-200: #ddd6fe;
+  --color-brand-300: #c4b5fd;
+  --color-brand-400: #9f85f7;
+  --color-brand-500: #6c4ceb;
+  --color-brand-600: #5a38d9;
+  --color-brand-700: #4c2cb8;
+  --color-brand-800: #3d2494;
+  --color-brand-900: #2e1b70;
+
+  --color-accent-blue: #4f7df3;
+  --color-surface-lavender: #f8f7ff;
+
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Poppins", "Inter", system-ui, sans-serif;
+
+  --shadow-soft: 0 4px 24px -4px rgba(108, 76, 235, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+  --shadow-card-hover: 0 20px 40px -12px rgba(108, 76, 235, 0.16), 0 4px 12px -2px rgba(15, 23, 42, 0.06);
+  --shadow-glow: 0 12px 32px -6px rgba(108, 76, 235, 0.35);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #ffffff;
+    color: #0f172a;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+/* Subtle dot-grid backdrop for SaaS polish */
+.bg-hero-mesh {
+  background-color: #f8f7ff;
+  background-image:
+    radial-gradient(at 15% 15%, rgba(108, 76, 235, 0.12) 0px, transparent 50%),
+    radial-gradient(at 85% 20%, rgba(79, 125, 243, 0.14) 0px, transparent 48%),
+    radial-gradient(at 70% 85%, rgba(167, 139, 250, 0.14) 0px, transparent 46%),
+    radial-gradient(at 20% 80%, rgba(219, 234, 254, 0.45) 0px, transparent 45%);
+}
+
+.bg-subtle-dots {
+  background-image: radial-gradient(rgba(108, 76, 235, 0.12) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Smooth float animation for decorative hero badges */
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes float-delayed {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(7px);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 5.5s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float-delayed 6.2s ease-in-out infinite;
+}
+
+.animate-fade-up {
+  animation: fade-up 0.6s ease-out both;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-toast-in {
+  animation: toast-in 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-float-delayed,
+  .animate-fade-up,
+  .animate-scale-in,
+  .animate-toast-in {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
