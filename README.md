@@ -144,3 +144,4 @@ SkillSwap is a pure static frontend (no Node.js server or database needed), maki
 
 - `.gitignore` excludes `node_modules/`, `.env*`, editor files, and logs.
 - No secrets, API keys, or backend credentials are present anywhere in the project.
+# SkillSwap
